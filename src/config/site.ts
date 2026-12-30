@@ -44,7 +44,7 @@ export const SEO = {
    * Google Search Console "HTML tag" verification code (only the content="..." part).
    * Leave empty until you have it - see docs/SEO.md, step 2.
    */
-  googleVerification: '',
+  googleVerification: '0jH0EBAHQahVWJJGPqHSdplZXsTRnB5MuOJjPQAmEiw',
   /** Same idea for Bing Webmaster Tools (optional). */
   bingVerification: '',
 } as const;
