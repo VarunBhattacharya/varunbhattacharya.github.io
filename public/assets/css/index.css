@@ -1,0 +1,320 @@
+@font-face {
+    font-family: font1;
+    src: url(../fonts/RobotoMono-VariableFont.ttf) format("truetype");
+    font-display: swap;
+}
+
+/* Fluid type: same scale as the main page */
+html {
+    font-size: clamp(16px, calc(0.9vw + 3px), 40px);
+}
+
+body {
+    background: black;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+
+    cursor: url(../../images/cursor/customCursor.png), auto;
+    background-image: url(../../images/background/firstPageImg.webp);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: font1, monospace;
+}
+
+/* Everything is stacked and centred, whatever the screen size */
+.intro {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 4vh, 3rem);
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1.5rem 1rem 4rem;
+    position: relative;
+    text-align: center;
+}
+
+.intro-name {
+    font-size: clamp(1.6rem, calc(2.4vw + 1rem), 5rem);
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.intro-quote {
+    font-size: clamp(0.9rem, calc(0.6vw + 0.6rem), 1.6rem);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 52rem;
+}
+
+.btwnMargin {
+    /* The fire sits at the bottom of the page, centred. The glow and flame
+       are drawn outside its box, so it needs no extra room. */
+    position: absolute;
+    left: 50%;
+    bottom: clamp(2.5rem, 9vh, 8rem);
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+}
+
+/* Very short screens (e.g. a phone held sideways): put it back in the flow
+   so it can't overlap the text. */
+@media (max-height: 560px) {
+    .btwnMargin {
+        position: static;
+        transform: none;
+        margin-top: 2.5rem;
+        padding: 2.5rem 0 1rem;
+    }
+}
+
+#samePageLink {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    cursor: url(../../images/cursor/customCursorPointer.png), pointer;
+}
+
+#samePageLink:hover {
+    transform: scale(1.01);
+    color: rgb(206, 203, 203);
+}
+
+:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/*FIRE STYLING START*/
+.fireDiv {
+    display: block;
+    border: 1px solid black;
+    width: 60px;
+    height: 30px;
+    border-radius: 0 0 100% 100%;
+    position: relative;
+    background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+    transform: scale(1.4);
+}
+
+
+.fireDiv .fireDiv-top {
+    width: 60px;
+    height: 10px;
+    border-radius: 100%;
+    position: absolute;
+    bottom: 24px;
+    right: -1px;
+    border: 1px solid black;
+    background-image: radial-gradient(circle, yellow, orange, black);
+    box-shadow: 0px -35px 77px 41px darkorange;
+}
+
+.fireDiv .fireDiv-bottom {
+    width: 20px;
+    height: 5px;
+    background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+    position: absolute;
+    bottom: -6px;
+    right: 20px;
+}
+
+.fireDiv .fire {
+    display: block;
+    width: 60px;
+    height: 60px;
+    position: relative;
+    top: -68px;
+    right: -2px;
+}
+
+.fireDiv .fire .fire-red {
+    background-color: #eb4511;
+    background-image: linear-gradient(315deg, #eb4511 0%, #b02e0c 74%);
+    display: block;
+    position: absolute;
+    height: 70px;
+    width: 60px;
+    clip-path: polygon(55% 34%, 79% 57%, 95% 78%, 79% 100%, 21% 100%, 9% 78%, 23% 57%);
+    transition-timing-function: ease-out;
+    animation: pulse1 0.5s infinite;
+    box-shadow: -9px -52px 72px 21px rgba(255, 203, 47, 0.37);
+}
+
+@keyframes pulse1 {
+    0% {
+        clip-path: polygon(55% 34%, 79% 57%, 95% 78%, 79% 100%, 21% 100%, 9% 78%, 23% 57%);
+    }
+
+    50% {
+        clip-path: polygon(56% 25%, 79% 54%, 94% 72%, 79% 100%, 21% 100%, 9% 74%, 23% 55%);
+    }
+
+    100% {
+        clip-path: polygon(57% 0, 83% 41%, 94% 67%, 79% 100%, 21% 100%, 8% 64%, 24% 45%);
+    }
+}
+
+.fireDiv .fire .fire-orange {
+    bottom: -10px;
+    background-color: #f5d020;
+    background-image: linear-gradient(315deg, #f5d020 0%, #f53803 74%);
+    position: absolute;
+    display: block;
+    height: 50px;
+    width: 60px;
+    clip-path: polygon(41% 45%, 65% 65%, 78% 80%, 70% 100%, 27% 100%, 14% 78%, 25% 65%);
+    transition-timing-function: ease-out;
+    animation: pulse2 0.3s infinite;
+}
+
+@keyframes pulse2 {
+    0% {
+        clip-path: polygon(41% 45%, 65% 65%, 78% 80%, 70% 100%, 27% 100%, 14% 78%, 25% 65%);
+    }
+
+    50% {
+        clip-path: polygon(45% 33%, 66% 56%, 79% 71%, 70% 100%, 27% 100%, 15% 74%, 23% 58%);
+    }
+
+    100% {
+        clip-path: polygon(47% 24%, 68% 51%, 80% 65%, 70% 100%, 27% 100%, 15% 71%, 23% 53%);
+    }
+}
+
+.fireDiv .fire .fire-yellow {
+    bottom: -10px;
+    position: absolute;
+    background-color: #ef5734;
+    background-image: linear-gradient(315deg, #ef5734 0%, #ffcc2f 74%);
+    display: block;
+    height: 40px;
+    width: 60px;
+    clip-path: polygon(81% 56%, 80% 73%, 80% 88%, 64% 100%, 36% 100%, 27% 83%, 37% 71%);
+    transition-timing-function: ease-out;
+    animation: pulse3 1s infinite;
+}
+
+@keyframes pulse3 {
+    0% {
+        clip-path: polygon(47% 52%, 66% 67%, 73% 83%, 64% 100%, 36% 100%, 28% 85%, 34% 69%);
+    }
+
+    50% {
+        clip-path: polygon(54% 45%, 66% 65%, 72% 84%, 64% 100%, 36% 100%, 31% 85%, 33% 68%);
+    }
+
+    100% {
+        clip-path: polygon(44% 43%, 61% 60%, 72% 82%, 64% 100%, 36% 100%, 29% 88%, 33% 70%);
+    }
+}
+
+/*FIRE STYLING END*/
+
+
+
+/*BUTTON STYLING*/
+.btnNextPage {
+    display: inline-block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(0.85rem, calc(0.4vw + 0.6rem), 1.4rem);
+    text-decoration: none;
+    padding: 0.6em 2em;
+    border: none;
+    color: rgb(255, 255, 255);
+    background: #111;
+    cursor: url(../../images/cursor/customCursorPointer.png), pointer;
+    position: relative;
+    z-index: 2;
+    border-radius: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.btnNextPage {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btnNextPage:hover {
+    transform: scale3d(1.12, 1.12, 1);
+}
+
+.btnNextPage:active {
+    transform: scale3d(1.04, 1.04, 1);
+}
+
+.btnNextPage:before {
+    content: "";
+    background: linear-gradient(45deg,
+            #ff0000,
+            #ff7300,
+            #fffb00,
+            #48ff00,
+            #00ffd5,
+            #002bff,
+            #7a00ff,
+            #ff00c8,
+            #ff0000);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    -webkit-filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing-btnNextPage 20s linear infinite;
+    transition: opacity 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fire-red, .fire-orange, .fire-yellow, .btnNextPage:before { animation: none !important; }
+}
+
+@keyframes glowing-btnNextPage {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.btnNextPage:after {
+    z-index: -1;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+/*BUTTON STYLING END*/
+/* One-line description under the name (also read by search engines) */
+.intro-role {
+    font-size: clamp(0.85rem, calc(0.5vw + 0.55rem), 1.4rem);
+    letter-spacing: 0.12em;
+    margin: -0.5rem 0 0;
+    opacity: 0.85;
+    text-transform: uppercase;
+}

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import { ExperienceSection, EducationSection, ProjectsSection } from '../components/Sections';
+import MusicPlayer from '../components/MusicPlayer';
+import { personSchema, websiteSchema, profilePageSchema } from '../config/structured-data';
+
+const site = Astro.site!;
+
+const socials = [
+  { href: 'https://www.linkedin.com/in/varunbhattacharya/', icon: 'fa-linkedin', label: 'LinkedIn' },
+  { href: 'https://github.com/VarunBhattacharya', icon: 'fa-github', label: 'GitHub' },
+  { href: 'mailto:varunb.working@gmail.com?subject=Mail%20from%20Varun%20Bhattacharya%20Portfolio%20Website', icon: 'fa-envelope', label: 'GMail', mail: true },
+  { href: 'https://orcid.org/0009-0005-8921-4447', icon: 'fa-id-badge', label: 'ORC-ID' },
+  { href: 'https://scholar.google.com/citations?user=Xqsv1WEAAAAJ', icon: 'fa-graduation-cap', label: 'Google Scholar' },
+  { href: 'https://www.instagram.com/themystiquesleepypioneer/', icon: 'fa-instagram', label: 'Instagram' },
+  { href: 'https://www.facebook.com/ACorrosiveUranium', icon: 'fa-facebook', label: 'Facebook' },
+  { href: 'https://twitter.com/VarunOffficial', icon: 'fa-twitter', label: 'Twitter' },
+  { href: 'https://www.youtube.com/@popapil', icon: 'fa-youtube-play', label: 'Youtube' },
+];
+const byLabel = (l: string) => socials.find((s) => s.label === l)!;
+const footerSocials = ['Instagram', 'GitHub', 'LinkedIn', 'Facebook', 'Twitter'].map(byLabel);
+
+const resumeUrl = 'https://drive.google.com/file/d/1Y5fiNhfYckgqv7G_0iTKouSuxU3A45ac/view?usp=sharing';
+const cvUrl = 'https://drive.google.com/file/d/1kXw2Wn0CdRsG9HF35B8BcLdaUIThFbC9/view?usp=sharing';
+---
+<Base
+  title="Varun Bhattacharya | Experience, Projects & Research"
+  description="Experience at Sanofi and Oracle, education, certifications, projects, published research and skills of Varun Bhattacharya - software engineer, researcher and pianist."
+  path="/portfolio"
+  jsonLd={[profilePageSchema(site, '/portfolio'), personSchema(site), websiteSchema(site)]}
+  themeColor="#1b1f22"
+  styles={['/assets/css/main.css', '/assets/css/custom.css', '/assets/css/player.css']}
+  bodyClass="is-preload"
+>
+  <noscript slot="head"><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+
+  <div id="wrapper">
+
+    <!-- Header -->
+    <header id="header">
+      <div class="content">
+        <div class="inner">
+          <h1><a href="/"><span id="mainName">Varun Bhattacharya</span></a></h1>
+        </div>
+      </div>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#projects">Competencies</a></li>
+          <li><a href="#education">Scholastics</a></li>
+          <li><a href="#about">Spotlight</a></li>
+          <li><a href="#work">Workplaces</a></li>
+          <li><a href="#contact">Connectivity</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <div id="main">
+
+      <!-- About -->
+      <article id="about">
+        <h2 class="major">About</h2>
+        <img class="profileImg" src="/images/profileImg/VarunProfileImg.png" width="1080" height="968" alt="Portrait of Varun Bhattacharya" />
+        <p class="mono">Hi, I am <strong>Varun Bhattacharya</strong>!</p>
+        <p class="mono"><b>The "Symphonic Developer"</b></p>
+        <p class="mono">
+          I speak two languages: <b>code</b> and <b>music</b>. While most find peace in silence, I find it in the complex harmonies of Franz Liszt and the logic of a well-written program.
+        </p>
+        <p class="mono">
+          I treat every software project like a grand orchestral debut. I bring the technical fire of <b>Liszt</b> to my solo work and the poetic precision of <b>Chopin</b> to my collaborations&mdash;whether I'm anchoring a <b>Lalo concerto for piano and violin</b> or performing with a full orchestra. To me, building backend architecture and building a musical climax require the exact same thing: a flawless performance.
+        </p>
+        <p class="mono">
+          From <b>cloud-native microservices</b> to <b>machine learning research</b>, I chase one standard - make it work, and make it sing. Explore, then say hello under <b>Connectivity</b>.
+        </p>
+        <p class="mono">
+          🎶 <strong>Don't browse in silence!</strong> Tap anywhere on the screen to let my piano, violin, and orchestral recordings be the soundtrack to your visit.
+        </p>
+        <p class="mono">Check out my Resume and CV below!</p>
+        <ul class="doc-links mono">
+          <li><b>Resume:</b>
+            <a class="ext-icon" target="_blank" rel="noopener noreferrer" aria-label="Resume (opens in a new tab)" href={resumeUrl}><i class="fa fa-external-link" aria-hidden="true"></i></a>
+          </li>
+          <li><b>CV:</b>
+            <a class="ext-icon" target="_blank" rel="noopener noreferrer" aria-label="CV (opens in a new tab)" href={cvUrl}><i class="fa fa-external-link" aria-hidden="true"></i></a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Work -->
+      <article id="work">
+        <h2 class="major">Experience</h2>
+        <div id="experienceSection"><ExperienceSection client:load /></div>
+      </article>
+
+      <!-- Education -->
+      <article id="education">
+        <h2 class="major">Education</h2>
+        <div id="educationSection"><EducationSection client:load /></div>
+      </article>
+
+      <!-- Projects and Skills -->
+      <article id="projects">
+        <h2 class="major">Proficiencies</h2>
+        <div id="projectSection"><ProjectsSection client:load /></div>
+      </article>
+
+      <!-- Contact -->
+      <article id="contact">
+        <h2 class="major">Contact</h2>
+        <p class="mono contact-lead">Connect with me on the following social media platforms !!</p>
+        <ul class="icons contact-icons">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} class={`icon ${s.icon}`} target={s.mail ? undefined : '_blank'} rel={s.mail ? undefined : 'noopener noreferrer'}>
+                <span class="label">{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <blockquote class="quote mono">
+          <p>"It is during our darkest moments that we must focus to see the light."</p>
+          <p class="quote-author">- Aristotle</p>
+        </blockquote>
+      </article>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="social-links">
+        {footerSocials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+            <i class={`fa ${s.icon}`} aria-hidden="true"></i>
+          </a>
+        ))}
+      </div>
+    </footer>
+  </div>
+
+  <!-- Background image -->
+  <div id="bg"></div>
+
+  <!-- Music player: floating bar (bottom-left on desktop, bottom dock on phones) -->
+  <MusicPlayer client:load />
+
+  <!-- Template scripts (article switching, breakpoints). Loaded as-is. -->
+  <script is:inline src="/assets/js/jquery.min.js"></script>
+  <script is:inline src="/assets/js/browser.min.js"></script>
+  <script is:inline src="/assets/js/breakpoints.min.js"></script>
+  <script is:inline src="/assets/js/util.js"></script>
+  <script is:inline src="/assets/js/main.js"></script>
+  <script is:inline src="/assets/js/dock.js"></script>
+  <script is:inline src="/assets/js/confetti.js"></script>
+  <script is:inline src="/assets/js/confettiEffect.js"></script>
+
+</Base>

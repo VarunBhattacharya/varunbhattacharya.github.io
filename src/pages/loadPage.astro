@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import MusicPlayer from '../components/MusicPlayer';
+---
+<Base
+  title="Loading... | Varun Bhattacharya"
+  description="Loading the portfolio of Varun Bhattacharya."
+  path="/loading"
+  noindex
+  styles={['/assets/css/loadPage.css']}
+>
+  <meta slot="head" http-equiv="refresh" content="6;url=/portfolio" />
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+  <noscript>
+    <p style="color:#fff;position:fixed;bottom:1rem;width:100%;text-align:center;font-family:sans-serif">
+      Loading... <a href="/portfolio" style="color:#fff">continue</a>
+    </p>
+  </noscript>
+
+  <script is:inline src="/assets/js/loadPage.js"></script>
+  <MusicPlayer client:load headless />
+</Base>

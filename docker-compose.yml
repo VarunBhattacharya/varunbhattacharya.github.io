@@ -1,0 +1,11 @@
+# `docker compose up --build`  ->  http://localhost:8080
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        SITE_URL: http://localhost:8080
+        NOINDEX: "true"
+    ports:
+      - "8080:80"
+    restart: unless-stopped
