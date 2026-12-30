@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import MusicPlayer from '../components/MusicPlayer';
+import { personSchema, websiteSchema } from '../config/structured-data';
+
+const site = Astro.site!;
+---
+<Base
+  title="Varun Bhattacharya | Software Engineer & Pianist"
+  description="Official portfolio of Varun Bhattacharya - software engineer (Java, Python, cloud, machine learning) and pianist. Explore experience, projects, research papers and skills."
+  path="/"
+  styles={['/assets/css/index.css', '/assets/css/font-awesome.min.css', '/assets/css/player.css']}
+  jsonLd={[personSchema(site), websiteSchema(site)]}
+>
+  <main class="intro">
+    <h1 class="intro-name"><a href="/" id="samePageLink">VARUN BHATTACHARYA</a></h1>
+    <p class="intro-role">Software Engineer &middot; Data Scientist &middot; Concert Hall Pianist</p>
+    <p class="intro-quote">"The only way to do great work is to love what you do." - Steve Jobs</p>
+
+    <a class="btnNextPage" href="/loading">Explore More !</a>
+
+    <div class="btwnMargin" aria-hidden="true">
+      <div class="fireDiv">
+        <div class="fireDiv-top"></div>
+        <div class="fire">
+          <div class="fire-red"></div>
+          <div class="fire-orange"></div>
+          <div class="fire-yellow"></div>
+        </div>
+        <div class="fireDiv-bottom"></div>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline src="/assets/js/confetti.js"></script>
+  <script is:inline>confetti.start();</script>
+  <MusicPlayer client:load />
+</Base>

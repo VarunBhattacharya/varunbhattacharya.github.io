@@ -1,0 +1,250 @@
+/* ------------------------------------------------------------------
+   Music player (src/components/MusicPlayer.tsx)
+   Resting: a faded frosted-glass orb, bottom-right.
+   Hover / focus / tap / "peek": unfolds to the full controls and brightens.
+   ------------------------------------------------------------------ */
+.music-player {
+	align-items: center;
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	backdrop-filter: blur(16px) saturate(140%);
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	bottom: 1.25rem;
+	box-shadow: 0 4px 22px rgba(0, 0, 0, 0.18);
+	color: #ffffff;
+	display: flex;
+	max-width: calc(100vw - 1.5rem);
+	opacity: 0.5;
+	padding: 0.2rem;
+	position: fixed;
+	right: 1.25rem;
+	transition: opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+	z-index: 50;
+}
+
+.music-player:hover,
+.music-player:focus-within,
+.music-player.is-open {
+	background: rgba(14, 17, 22, 0.66);
+	border-color: rgba(255, 255, 255, 0.24);
+	box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+	opacity: 1;
+}
+
+/* the part that folds in and out (0fr -> 1fr animates the width smoothly) */
+.mp-body {
+	display: grid;
+	grid-template-columns: 0fr;
+	min-width: 0;
+	opacity: 0;
+	transition: grid-template-columns 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.3s ease;
+}
+
+.music-player:hover .mp-body,
+.music-player:focus-within .mp-body,
+.music-player.is-open .mp-body {
+	grid-template-columns: 1fr;
+	opacity: 1;
+}
+
+.mp-inner {
+	align-items: center;
+	display: flex;
+	gap: 0.6rem;
+	min-width: 0;
+	overflow: hidden;
+	padding: 0 0.3rem 0 0.8rem;
+	white-space: nowrap;
+}
+
+.mp-title {
+	font-family: font1, monospace;
+	font-size: 0.7rem;
+	max-width: 11rem;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mp-controls,
+.mp-volume {
+	align-items: center;
+	display: flex;
+	flex: none;
+	gap: 0.1rem;
+}
+
+.mp-volume {
+	border-left: 1px solid rgba(255, 255, 255, 0.16);
+	padding-left: 0.5rem;
+}
+
+#main .music-player .mp-btn,
+.music-player .mp-btn,
+.music-player .mp-orb {
+	align-items: center;
+	appearance: none;
+	-webkit-appearance: none;
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	color: #ffffff !important;
+	display: inline-flex;
+	flex: none;
+	font-size: 0.78rem;
+	height: 2rem;
+	justify-content: center;
+	letter-spacing: 0;
+	line-height: 1;
+	padding: 0;
+	text-transform: none;
+	transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+	width: 2rem;
+}
+
+.music-player .mp-btn {
+	opacity: 0.75;
+}
+
+.music-player .mp-btn:hover {
+	background: rgba(255, 255, 255, 0.14);
+	opacity: 1;
+}
+
+/* shuffle: dim when off, bright with a dot when on */
+.music-player .mp-btn[aria-label="Shuffle"] {
+	opacity: 0.4;
+	position: relative;
+}
+
+.music-player .mp-btn[aria-label="Shuffle"].is-on {
+	opacity: 1;
+}
+
+.music-player .mp-btn[aria-label="Shuffle"].is-on::after {
+	background: #ffffff;
+	border-radius: 50%;
+	bottom: 0.2rem;
+	content: "";
+	height: 3px;
+	position: absolute;
+	width: 3px;
+}
+
+.music-player .mp-main {
+	background: rgba(255, 255, 255, 0.16);
+	height: 2.2rem;
+	opacity: 1;
+	width: 2.2rem;
+}
+
+.music-player .mp-main:hover {
+	background: rgba(255, 255, 255, 0.28);
+}
+
+/* the always-visible orb */
+.music-player .mp-orb {
+	font-size: 0.85rem;
+	height: 2.4rem;
+	width: 2.4rem;
+}
+
+.music-player .mp-orb:hover {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/* custom volume slider (same look in every browser) */
+.mp-slider {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	height: 1.2rem;
+	margin: 0 0.3rem 0 0;
+	padding: 0;
+	width: 4.5rem;
+}
+
+.mp-slider::-webkit-slider-runnable-track {
+	background: rgba(255, 255, 255, 0.28);
+	border-radius: 999px;
+	height: 3px;
+}
+
+.mp-slider::-moz-range-track {
+	background: rgba(255, 255, 255, 0.28);
+	border-radius: 999px;
+	height: 3px;
+}
+
+.mp-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	background: #ffffff;
+	border: 0;
+	border-radius: 50%;
+	height: 0.75rem;
+	margin-top: calc((3px - 0.75rem) / 2);
+	width: 0.75rem;
+}
+
+.mp-slider::-moz-range-thumb {
+	background: #ffffff;
+	border: 0;
+	border-radius: 50%;
+	height: 0.75rem;
+	width: 0.75rem;
+}
+
+/* three little bars that dance while music plays */
+.mp-eq {
+	align-items: flex-end;
+	display: inline-flex;
+	gap: 2px;
+	height: 0.9rem;
+}
+
+.mp-eq i {
+	animation: mp-bounce 0.9s ease-in-out infinite;
+	background: #ffffff;
+	display: block;
+	height: 30%;
+	width: 3px;
+}
+
+.mp-eq i:nth-child(2) { animation-delay: 0.2s; }
+.mp-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes mp-bounce {
+	0%, 100% { height: 25%; }
+	50% { height: 100%; }
+}
+
+/* phones / tablets */
+@media screen and (max-width: 900px) {
+	.music-player {
+		bottom: calc(0.75rem + env(safe-area-inset-bottom));
+		right: 0.75rem;
+	}
+
+	/* keep the last lines of a card clear of the orb */
+	#wrapper {
+		padding-bottom: 4.5rem;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.mp-slider {
+		display: none; /* phones use the hardware volume buttons; the mute button stays */
+	}
+
+	.mp-volume {
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	.mp-title {
+		max-width: 6.5rem;
+	}
+}

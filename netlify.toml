@@ -1,0 +1,33 @@
+# Netlify runs this on every push to main.
+# Netlify provides the site's public address to the build as $URL, which the
+# site uses for canonical links, sitemap and social previews (see docs/SEO.md).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Fingerprinted build files never change under the same name -> cache them for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Safe, low-risk security headers on every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Clean addresses (files keep their names; see CLEAN_URLS in astro.config.mjs).
+[[redirects]]
+  from = "/portfolio"
+  to = "/mainPage.html"
+  status = 200
+
+[[redirects]]
+  from = "/loading"
+  to = "/loadPage.html"
+  status = 200
